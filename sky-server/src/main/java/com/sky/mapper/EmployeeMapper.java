@@ -19,6 +19,8 @@ public interface EmployeeMapper {
     Employee getByUsername(String username);
 
 
+
+
     /**
      * Insert employee data
      *
@@ -35,7 +37,19 @@ public interface EmployeeMapper {
      * using XML mapper.
      *
      * @param employeePageQueryDTO
-     * @return
      */
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+
+
+    void update(Employee employee);
+
+    /**
+     * Query info from employee by id
+     *
+     * @param id
+     */
+    @Select("select * from employee where id = #{id}")
+    Employee employeeQueryById(Long id);
 }
+

@@ -85,7 +85,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         Employee employee = new Employee();
 
-        // Copy Object Properties
+        // Copy object properties
         BeanUtils.copyProperties(employeeDTO, employee);
 
         // Set account status. default 1. 1 == normal, 0 == lock
@@ -128,5 +128,49 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(total, result);
     }
 
+    /**
+     * Set employees account status
+     *
+     * @param status
+     */
+    @Override
+    public void setAccountStatus(Integer status, Long id) {
 
+        Employee employee = Employee.builder()
+                .status(status)
+                .id(id)
+                .build();
+
+        employeeMapper.update(employee);
+    }
+
+    /**
+     * Query info from employee by id
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public Employee employeeQueryById(Long id) {
+
+        Employee employee = employeeMapper.employeeQueryById(id);
+
+        employee.setPassword("unk");
+
+        return employee;
+    }
+
+    /**
+     * Set employee account info
+     */
+    @Override
+    public void setAccountInfo(EmployeeDTO employeeDTO) {
+        Employee employee = Employee.builder().build();
+        BeanUtils.copyProperties(employeeDTO, employee);
+
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+
+        employeeMapper.update(employee);
+    }
 }

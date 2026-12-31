@@ -30,6 +30,7 @@ public class EmployeeController {
 
     @Autowired
     private EmployeeService employeeService;
+
     @Autowired
     private JwtProperties jwtProperties;
 
@@ -97,6 +98,58 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+
+    /**
+     * Set employees account status
+     * <p></p>
+     * 0 == Disable
+     * 1 == Enable
+     *
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation("Set designate account status")
+    @PostMapping("/status/{status}")
+    public Result setAccountStatus(@PathVariable Integer status, Long id) {
+        log.info("Set id = {} account is {}, status = {}", id, status == 1 ? "Enable" : "Disable", status);
+
+        employeeService.setAccountStatus(status, id);
+
+
+        return Result.success();
+    }
+
+
+    /**
+     * Query info from employee by id
+     *
+     * @param id
+     * @return
+     */
+    @ApiOperation("Query employee info by id")
+    @GetMapping("/{id}")
+    public Result<Employee> doQueryEmployeeById(@PathVariable Long id) {
+
+        Employee employee = employeeService.employeeQueryById(id);
+
+        return Result.success(employee);
+    }
+
+
+    /**
+     * Set employee account info
+     *
+     * @param employeeDTO
+     * @return
+     */
+    @ApiOperation("Set employee account info")
+    @PutMapping
+    public Result setAccountInfo(@RequestBody EmployeeDTO employeeDTO) {
+        log.info("Set employee account info {}", employeeDTO);
+        employeeService.setAccountInfo(employeeDTO);
+        return Result.success();
+    }
 
 
     /**

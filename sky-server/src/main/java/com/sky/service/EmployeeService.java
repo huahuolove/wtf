@@ -30,4 +30,26 @@ public interface EmployeeService {
      * @param employeePageQueryDTO
      */
     PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+
+    /**
+     * Set employees account status
+     *
+     * @param status
+     */
+    void setAccountStatus(Integer status,Long id);
+
+
+    /**
+     * Query info from employee by id
+     *
+     * @param id
+     * @return
+     */
+    Employee employeeQueryById(Long id);
+
+    /**
+     * Set employee account info
+     */
+    void setAccountInfo(EmployeeDTO employeeDTO);
 }

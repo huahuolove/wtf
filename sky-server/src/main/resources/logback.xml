@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false">
+
+    <!--INFO-->
+    <appender name="INFO_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+
+        <!--添加一个过滤器-->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <!--指定等级-->
+            <level>INFO</level>
+            <!--匹配等级的接收-->
+            <onMatch>ACCEPT</onMatch>
+            <!--不匹配拒绝-->
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <!--日志输出格式-->
+        <encoder>
+            <pattern>%cyan([%d{HH:mm:ss|SSS}]) %green([%thread]) [%-4level] %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!--DEBUG-->
+    <appender name="DEBUG_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>DEBUG</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>%cyan([%d{HH:mm:ss|SSS}]) %green([%thread]) %cyan([%-5level] %msg) %n</pattern>
+        </encoder>
+    </appender>
+
+    <!--WARNING-->
+    <appender name="WARN_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>WARN</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>%cyan([%d{HH:mm:ss|SSS}]) %green([%thread]) %yellow([%-4level] %msg) %n</pattern>
+        </encoder>
+    </appender>
+
+    <!--ERROR-->
+    <appender name="ERROR_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>%cyan([%d{HH:mm:ss|SSS}]) %green([%thread]) %red([%-5level] %msg) %n</pattern>
+        </encoder>
+    </appender>
+
+    <!--TRACE-->
+    <appender name="TRACE_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>TRACE</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>%cyan([%d{HH:mm:ss|SSS}]) %green([%thread]) %green([%-5level] %msg) %n</pattern>
+        </encoder>
+    </appender>
+
+
+    <!--异步日志，用于输出INFO-->
+    <appender name="ASYNC_INFO" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="INFO_CONSOLE" />
+        <!-- 异步相关配置 -->
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>false</includeCallerData>
+        <neverBlock>false</neverBlock>
+    </appender>
+
+
+    <!-- 配置根日志级别为 INFO -->
+    <root level="info">
+        <appender-ref ref="ASYNC_INFO" />
+        <appender-ref ref="DEBUG_CONSOLE" />
+        <appender-ref ref="WARN_CONSOLE" />
+        <appender-ref ref="ERROR_CONSOLE" />
+        <appender-ref ref="TRACE_CONSOLE" />
+    </root>
+
+
+    <logger name="com.sky" level="debug" />
+
+
+
+
+
+</configuration>
